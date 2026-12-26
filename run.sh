@@ -19,8 +19,7 @@ cleanup() {
 }
 trap 'cleanup $?' EXIT
 for image in nginx:1.28-alpine python:3.12-alpine postgres:16-alpine; do
-  docker pull "$image"
-  kind load docker-image "$image" --name "$name"
+  docker exec "${name}-control-plane" crictl pull "docker.io/library/$image"
 done
 kubectl create namespace incident-lab
 openssl rand -hex 24 > "$work/password"
